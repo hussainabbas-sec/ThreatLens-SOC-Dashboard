@@ -1,0 +1,495 @@
+{
+  "title": "ThreatLens SOC Dashboard",
+  "description": "SOC Monitoring and Threat Hunting Dashboard using BOTS v3 Dataset",
+  "inputs": {
+    "input_global_trp": {
+      "options": {
+        "defaultValue": "-24h@h,now",
+        "token": "global_time"
+      },
+      "title": "Global Time Range",
+      "type": "input.timerange"
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  },
+  "visualizations": {
+    "viz_UGXNqDNc": {
+      "type": "splunk.singlevalue",
+      "dataSources": {
+        "primary": "ds_HoYp3rif"
+      },
+      "title": "Total Security Events",
+      "containerOptions": {
+        "title": {
+          "color": "#ffffff"
+        },
+        "description": {
+          "color": "#ffffff"
+        }
+      },
+      "options": {
+        "backgroundColor": "#032872",
+        "trendColor": "#ffffff",
+        "majorColor": "#ffffff",
+        "majorFontSize": 100
+      },
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    "viz_rWd1Rt1J": {
+      "type": "splunk.pie",
+      "dataSources": {
+        "primary": "ds_zKe8cdKA"
+      },
+      "title": "Top 10 Log Sourcetype",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    "viz_HnKmqaX8": {
+      "type": "splunk.column",
+      "dataSources": {
+        "primary": "ds_9sMCw49t"
+      },
+      "title": "Top 10 source IPs",
+      "options": {
+        "seriesColorsByField": {
+          "count": "#3b82f6"
+        },
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "xAxisLabelVisibility": "show",
+        "yAxisTitleVisibility": "hide",
+        "yAxisLabelVisibility": "show"
+      },
+      "cornerRadius": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "viz_PALZwCXJ": {
+      "type": "splunk.column",
+      "dataSources": {
+        "primary": "ds_fLbKWoge"
+      },
+      "title": "Top 10 Destination IPs",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#06b6d4"
+        }
+      }
+    },
+    "viz_UoA85uqX": {
+      "type": "splunk.column",
+      "dataSources": {
+        "primary": "ds_3buydOYs"
+      },
+      "title": "Top security Event IDs",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#ef4444"
+        }
+      }
+    },
+    "viz_ihsbzdWE": {
+      "type": "splunk.column",
+      "dataSources": {
+        "primary": "ds_mLNouwvY"
+      },
+      "title": "Top Executed processes",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#8b5cf6"
+        }
+      }
+    },
+    "viz_Ay5eVwJs": {
+      "type": "splunk.bar",
+      "dataSources": {
+        "primary": "ds_49uicYon"
+      },
+      "title": "Top DNS Queries",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "query": "#0051B5",
+          "count": "#10b981"
+        }
+      }
+    },
+    "viz_fsF7habs": {
+      "type": "splunk.bar",
+      "dataSources": {
+        "primary": "ds_53LajLm2"
+      },
+      "title": "Top Destination Ports",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#f59e0b"
+        }
+      }
+    },
+    "viz_7kiB6DdX": {
+      "type": "splunk.pie",
+      "dataSources": {
+        "primary": "ds_yo7iJPWx"
+      },
+      "title": "Network Protocol Distribution",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "showDonutHole": true
+      }
+    },
+    "viz_LlohUb5t": {
+      "type": "splunk.pie",
+      "dataSources": {
+        "primary": "ds_UVSm9D73"
+      },
+      "title": "HTTP Method Distribution",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "showDonutHole": true
+      }
+    },
+    "viz_JxUFrXu4": {
+      "type": "splunk.bar",
+      "dataSources": {
+        "primary": "ds_FcRGzzX9"
+      },
+      "title": "HTTP Status Code Distribution",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#14b8a6"
+        },
+        "seriesSpacing": 1
+      }
+    },
+    "viz_0DBuOuIP": {
+      "type": "splunk.bar",
+      "dataSources": {
+        "primary": "ds_vrsqA0bL"
+      },
+      "title": "Top User Agents",
+      "cornerRadius": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "options": {
+        "seriesColorsByField": {
+          "count": "#6366f1"
+        }
+      }
+    }
+  },
+  "dataSources": {
+    "ds_HoYp3rif": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3\n| stats count as Total_Events"
+      },
+      "name": "Search_1"
+    },
+    "ds_zKe8cdKA": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3\n| top limit=10 sourcetype"
+      },
+      "name": "Search_2"
+    },
+    "ds_9sMCw49t": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3\n| top limit=10 src_ip"
+      },
+      "name": "Search_3"
+    },
+    "ds_fLbKWoge": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3\r\n| top limit=10 dest_ip"
+      },
+      "name": "Search_4"
+    },
+    "ds_3buydOYs": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"WinEventLog:Security\"\r\n| top EventCode"
+      },
+      "name": "Search_5"
+    },
+    "ds_mLNouwvY": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"XmlWinEventLog:Microsoft-Windows-Sysmon/Operational\"\r\n| rex \"Image'>(?<process>[^<]+)\"\r\n| stats count by process\r\n| sort -count\r\n| head 10"
+      },
+      "name": "Search_6"
+    },
+    "ds_49uicYon": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:dns\"\r\n| stats count by query\r\n| sort -count\r\n| head 10"
+      },
+      "name": "Search_7"
+    },
+    "ds_53LajLm2": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:tcp\"\r\n| stats count by dest_port\r\n| sort -count\r\n| head 10"
+      },
+      "name": "Search_8"
+    },
+    "ds_yo7iJPWx": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:ip\"\r\n| stats count by protocol\r\n| sort -count"
+      },
+      "name": "Search_9"
+    },
+    "ds_UVSm9D73": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:http\"\r\n| stats count by http_method\r\n| sort -count"
+      },
+      "name": "Search_10"
+    },
+    "ds_FcRGzzX9": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:http\"\r\n| stats count by status\r\n| sort -count"
+      },
+      "name": "Search_11"
+    },
+    "ds_vrsqA0bL": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3 sourcetype=\"stream:http\"\r\n| stats count by http_user_agent\r\n| sort -count\r\n| head 10"
+      },
+      "name": "Search_12"
+    },
+    "ds_AhNHqWJI": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv3\r\n| timechart span=1d count\r\n| where count > 0"
+      },
+      "name": "Search_13"
+    }
+  },
+  "layout": {
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "layoutDefinitions": {
+      "layout_1": {
+        "options": {
+          "height": 960,
+          "width": 1440,
+          "gutterSize": 9
+        },
+        "structure": [
+          {
+            "item": "viz_Ay5eVwJs",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 2400,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_fsF7habs",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 2800,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_7kiB6DdX",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 3200,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_LlohUb5t",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 3600,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_JxUFrXu4",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 4000,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_0DBuOuIP",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 4400,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_UGXNqDNc",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_rWd1Rt1J",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 400,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_HnKmqaX8",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 800,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_PALZwCXJ",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1200,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_UoA85uqX",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1600,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_ihsbzdWE",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 2000,
+              "w": 1440,
+              "h": 400
+            }
+          }
+        ],
+        "type": "grid"
+      }
+    },
+    "options": {},
+    "tabs": {
+      "items": [
+        {
+          "label": "New tab",
+          "layoutId": "layout_1"
+        }
+      ]
+    }
+  }
+}
